@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДИВО У КОНВЕРТІ — Авторська акварельна пошта та святкові набори</title>
+  <meta name="description" content="Хендмейд-канцелярія, авторські акварельні листівки, стікери та подарункові новорічні бокси з українськими написами. Готові до відправки." />
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1cyVMU3oDyFjkTNLAfU_WPMNql07cFd7V" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Колірні токени */
+      --bg: #faf7f2;
+      --surface: #f1ece3;
+      --surface-elevated: #fffdf9;
+      --ink: #231f1b;
+      --ink-muted: #5d554d;
+      --line: rgba(35, 31, 27, 0.12);
+      --line-strong: rgba(35, 31, 27, 0.24);
+      --accent: #8e3b2e;
+      --accent-hover: #732d22;
+      --accent-soft: rgba(142, 59, 46, 0.08);
+      --success: #2f5e42;
+      --success-soft: rgba(47, 94, 66, 0.1);
+      --error: #a62626;
+
+      /* Типографіка */
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      /* Ритм та відступи */
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-8: 3rem;
+
+      /* Радіуси та контейнери */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-pill: 999px;
+      --container: 1200px;
+      --header-h: 72px;
+
+      /* Анімація */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 180ms;
+      --dur-base: 280ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2.5rem);
+    }
+
+    /* Сніжинки */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.72));
+      box-shadow: 0 0 6px rgba(35, 31, 27, 0.14);
+      will-change: transform;
+      animation-name: snowfall, snowsway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -16px, 0);
+      }
+      100% {
+        transform: translate3d(0, calc(100vh + 24px), 0);
+      }
+    }
+
+    @keyframes snowsway {
+      0%, 100% {
+        margin-left: 0;
+      }
+      50% {
+        margin-left: var(--sway, 18px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer {
+        display: none;
+      }
+    }
+
+    /* Типографія */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    h3 {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--ink-muted);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-3);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 46px;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background-color var(--dur-fast) var(--ease),
+                  color var(--dur-fast) var(--ease),
+                  border-color var(--dur-fast) var(--ease),
+                  transform var(--dur-fast) var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fffdf9;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: rgba(35, 31, 27, 0.04);
+    }
+
+    .btn-ghost {
+      color: var(--ink-muted);
+      padding-inline: 0.5rem;
+      min-height: 40px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+    }
+
+    /* Верхній банер бонусу */
+    .announcement {
+      background-color: var(--ink);
+      color: #faf7f2;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .announcement strong {
+      color: #f4d3a1;
+      font-weight: 500;
+    }
+
+    /* Хедер */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: var(--header-h);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: clamp(44px, 6vw, 56px);
+      max-height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .main-nav a {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background-color: var(--surface-elevated);
+      transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+    }
+
+    .cart-trigger:hover {
+      border-color: var(--ink);
+      background-color: #ffffff;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: #fffdf9;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    @media (min-width: 860px) {
+      .main-nav {
+        display: flex;
+      }
+    }
+
+    /* Головний банер на всю ширину */
+    .hero-full {
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+
+    .hero-banner-link {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-banner-link img {
+      width: 100%;
+      height: clamp(280px, 56vw, 680px);
+      object-fit: cover;
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .hero-banner-link:hover img {
+      transform: scale(1.012);
+    }
+
+    /* Секції */
+    section:not(.hero-full) {
+      padding-block: clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      max-width: 62ch;
+    }
+
+    .section-head--split {
+      max-width: none;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+
+    /* Пропозиція повного боксу */
+    .featured-box {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .box-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .box-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+    }
+
+    .box-media-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .box-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .box-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      min-width: 0;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.94rem;
+    }
+
+    .spec-list span:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .spec-list span:last-child {
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .bonus-callout {
+      padding: var(--space-4);
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .box-buy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      padding-top: var(--space-2);
+    }
+
+    .price-lg {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* Фільтри каталогу */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      background-color: transparent;
+      transition: all var(--dur-fast) var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Сітка каталогу */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .product-media {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease);
+    }
+
+    .product-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--line);
+    }
+
+    .product-actions .btn-primary {
+      flex: 1;
+      min-height: 42px;
+      font-size: 0.88rem;
+    }
+
+    /* Галерея макро-деталей та готових боксів */
+    .gallery-section {
+      background-color: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .macro-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+      margin: 0;
+    }
+
+    .macro-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .macro-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .macro-item figcaption {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .macro-item figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Блок замовлення та контактів */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .order-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      }
+    }
+
+    .order-summary-card,
+    .order-form-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      min-width: 0;
+    }
+
+    .inline-cart-list {
+      list-style: none;
+      margin: var(--space-4) 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .inline-cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--error);
+      min-height: 1em;
+    }
+
+    .form-status {
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .form-status.is-success {
+      background-color: var(--success-soft);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .form-status.is-error {
+      background-color: rgba(166, 38, 38, 0.08);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-block: var(--space-8);
+      background-color: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .footer-logo-round {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .footer-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Drawer кошика */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(35, 31, 27, 0.48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--dur-base) var(--ease), visibility var(--dur-base) var(--ease);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(100vw, 430px);
+      background-color: var(--bg);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .cart-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-5);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .drawer-footer {
+      padding: var(--space-5);
+      border-top: 1px solid var(--line);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .cart-item-title {
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+    }
+
+    .qty-control button {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .qty-control button:hover {
+      background-color: var(--surface);
+    }
+
+    .qty-control span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-8) var(--space-4);
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .bonus-progress {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .bonus-progress.is-unlocked {
+      background-color: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Модалка перегляду товару */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(35, 31, 27, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--dur-base) var(--ease), visibility var(--dur-base) var(--ease);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: min(100%, 780px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      position: relative;
+    }
+
+    @media (min-width: 720px) {
+      .modal-dialog {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(250, 247, 242, 0.92);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .modal-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: var(--space-5);
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      padding: 0.7rem 1.25rem;
+      background-color: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <div class="announcement">
+    Готові до відправки · <strong>Святковий чай у подарунок</strong> при замовленні від 2 подарункових боксів
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Диво у конверті — на головну">
+        <img
+          src="https://lh3.googleusercontent.com/d/1k1QritBj6SVKkeqF0w0wqCU1fvdvkWpG"
+          alt="ДИВО У КОНВЕРТІ"
+          class="brand-logo"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Основна навігація">
+        <a href="#box">Склад боксу</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#details">Деталі</a>
+        <a href="#order">Замовлення</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Відкрити кошик">
+          <span>Кошик</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Головний банер на всю ширину як посилання на вибір товарів -->
+    <section class="hero-full" aria-label="Головний банер">
+      <a href="#catalog" class="hero-banner-link" aria-label="Обрати листівки та набори у каталозі">
+        <img
+          src="https://lh3.googleusercontent.com/d/16Xl2OOXeCcZHXU4LUDnTgz0uzKjAgyvU"
+          alt="ДИВО У КОНВЕРТІ — головний банер колекції, перейти до вибору товарів"
+        />
+      </a>
+    </section>
+
+    <!-- Повний бокс та пакування -->
+    <section id="box" class="featured-box">
+      <div class="container box-layout">
+        <div class="box-media-frame">
+          <img
+            src="https://lh3.googleusercontent.com/d/1HqBNCz3V7wKIlXgD065AMF4bykS7g0Be"
+            alt="Усі 6 акварельних листівок колекції Диво у конверті"
+          />
+        </div>
+
+        <div class="box-details">
+          <div>
+            <span class="eyebrow">Готове рішення для подарунка</span>
+            <h2>Святковий набір у екобоксі</h2>
+          </div>
+          <p>
+            Повний комплект для щирих привітань рідним, друзям або колегам. Нічого не потрібно докуповувати чи пакувати додатково — бокс одразу готовий до вручення або відправки поштою.
+          </p>
+
+          <ul class="spec-list">
+            <li><span>Екобокс</span><span>21 × 15 × 3 см, крафт</span></li>
+            <li><span>Акварельні листівки</span><span>6 авторських сюжетів</span></li>
+            <li><span>Конверти</span><span>Крафтові під кожну листівку</span></li>
+            <li><span>Оздоблення</span><span>Сургучний відтиск, бирки, марки</span></li>
+            <li><span>Доповнення</span><span>Листівка-вкладиш та аркуш стікерів</span></li>
+          </ul>
+
+          <div class="bonus-callout">
+            <strong>Бонус:</strong> при замовленні від 2 святкових наборів додаємо святковий чай у подарунок.
+          </div>
+
+          <div class="box-buy-row">
+            <span class="price-lg">480 грн</span>
+            <button type="button" class="btn btn-primary" data-add-id="full-box">Додати бокс у кошик</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow">Колекція</span>
+            <h2>6 акварельних листівок та стікери</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Фільтр каталогу">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Усі позиції</button>
+            <button type="button" class="filter-btn" data-filter="postcard" aria-pressed="false">Листівки (6)</button>
+            <button type="button" class="filter-btn" data-filter="sticker" aria-pressed="false">Стікери</button>
+            <button type="button" class="filter-btn" data-filter="box" aria-pressed="false">Набори</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Макро-демонстрація деталей та готові бокси -->
+    <section id="details" class="gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ручна робота</span>
+          <h2>Деталі, які створюють відчуття свята</h2>
+          <p>
+            Кожна бирка, наклейка та сургучний відтиск проходять через наші руки перед тим, як вирушити до вас.
+          </p>
+        </div>
+
+        <div class="macro-grid">
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/10uVdXwxQBgL3NOG-HfrKBhd56aT1Hubn"
+                alt="Макро-фото сургучної печатки на крафтовому конверті"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Сургучний відтиск</strong>
+              Кожен конверт запечатуємо гарячим сургучем вручну.
+            </figcaption>
+          </figure>
+
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/1_kkgHm7nUSI8DjiPckh8dEHzbayDCv5j"
+                alt="Макро-фото українських написів на акварельному папері"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Українські написи</strong>
+              Чіткий друк і текстура фактурного акварельного паперу.
+            </figcaption>
+          </figure>
+
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/1zWeI3stH84NFsxXbsbtKgPd_jtYinI9V"
+                alt="Макро-фото авторської наклейки на конверті"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Клейкі акценти та марки</strong>
+              Авторські стікери для запечатування листів і подарунків.
+            </figcaption>
+          </figure>
+
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/1Rt1SV2PS7iCupKke3qa8phB4jPZeCuN6"
+                alt="Подарункова бирка на святковому боксі"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Подарункова бирка</strong>
+              Місце для імені отримувача та кількох теплих слів.
+            </figcaption>
+          </figure>
+
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/1HjCqvrRc2Xz95IQUJxmxhB__nxamCMca"
+                alt="Аркуш новорічних стікерів крупним планом"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Унікальні стікери</strong>
+              Зимові ілюстрації для листів, планерів та пакування.
+            </figcaption>
+          </figure>
+
+          <figure class="macro-item">
+            <div class="macro-frame">
+              <img
+                src="https://lh3.googleusercontent.com/d/1AUmLgX0vOV5RYazCMZqDkJma_ITU1wn-"
+                alt="Готові до відправки святкові екобокси"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Готові до відправки</strong>
+              Надійно запаковані бокси вже чекають на відправлення.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок швидкого замовлення -->
+    <section id="order">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Швидке замовлення</span>
+          <h2>Оформіть святкову посилку</h2>
+          <p>
+            Додайте обрані позиції у кошик або одразу залиште контакти — ми зв’яжемося для підтвердження та відправимо замовлення найближчим рейсом.
+          </p>
+        </div>
+
+        <div class="order-grid">
+          <div class="order-summary-card">
+            <h3>Ваше замовлення</h3>
+            <div id="inlineBonusBanner" class="bonus-progress" style="margin-top: 1rem;">
+              Додайте 2 святкові бокси, щоб отримати святковий чай у подарунок.
+            </div>
+            <ul class="inline-cart-list" id="inlineCartList"></ul>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top: 1rem;">
+              <span style="color: var(--ink-muted); font-size: 0.92rem;">Разом до сплати</span>
+              <strong class="price-lg" id="inlineCartTotal">0 грн</strong>
+            </div>
+          </div>
+
+          <div class="order-form-card">
+            <form id="orderForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="customerName">Ім’я та прізвище *</label>
+                <input id="customerName" name="name" type="text" placeholder="Олена Коваленко" required />
+                <span class="field-error" id="errName"></span>
+              </div>
+
+              <div class="field">
+                <label for="customerPhone">Телефон *</label>
+                <input id="customerPhone" name="phone" type="tel" placeholder="+380 67 123 45 67" required />
+                <span class="field-error" id="errPhone"></span>
+              </div>
+
+              <div class="field">
+                <label for="customerDelivery">Місто та відділення (Нова пошта / Укрпошта) *</label>
+                <input id="customerDelivery" name="delivery" type="text" placeholder="Житомир, Нова пошта №12" required />
+                <span class="field-error" id="errDelivery"></span>
+              </div>
+
+              <div class="field">
+                <label for="customerComment">Коментар або текст для бирки</label>
+                <textarea id="customerComment" name="comment" placeholder="За бажанням вкажіть ім’я отримувача або побажання до пакування"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submitOrderBtn">Підтвердити замовлення</button>
+              <div id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="https://lh3.googleusercontent.com/d/1IgHXW_IfTY2xW0t2JIBzxGBlOXSaNOZL"
+          alt="Логотип Диво у конверті"
+          class="footer-logo-round"
+        />
+        <div>
+          <strong style="display:block; font-family:var(--font-serif); font-size:1.25rem;">ДИВО У КОНВЕРТІ</strong>
+          <span class="footer-meta">Авторська акварельна пошта · Ручна робота</span>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        © <span id="year"></span> Диво у конверті · Доставка по всій Україні
+      </div>
+    </div>
+  </footer>
+
+  <!-- Висувний кошик -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="cartTitle" style="font-size: 1.6rem;">Кошик</h2>
+      <button type="button" class="btn-ghost" id="closeCartBtn" aria-label="Закрити кошик" style="font-size: 1.5rem;">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawerBonusBanner" class="bonus-progress"></div>
+      <div id="drawerItems"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span style="color: var(--ink-muted);">Разом</span>
+        <strong class="price-lg" id="drawerTotal">0 грн</strong>
+      </div>
+      <a href="#order" class="btn btn-primary" id="goToOrderBtn">Перейти до оформлення</a>
+    </div>
+  </aside>
+
+  <!-- Модалка перегляду товару -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрити вікно">×</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modalCategory"></span>
+        <h3 id="modalTitle" style="font-size: 2rem;"></h3>
+        <p id="modalDesc"></p>
+        <div class="price-lg" id="modalPrice"></div>
+        <button type="button" class="btn btn-primary" id="modalAddBtn">Додати у кошик</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'full-box',
+        title: 'Святковий екобокс «Повна колекція»',
+        category: 'box',
+        categoryLabel: 'Подарунковий набір',
+        price: 480,
+        image: 'https://lh3.googleusercontent.com/d/1AUmLgX0vOV5RYazCMZqDkJma_ITU1wn-',
+        shortDesc: '6 листівок, крафтові конверти, сургуч, бирки, марки та стікери в боксі 21×15×3 см.',
+        fullDesc: 'Повністю готовий до дарування новорічний набір. Усередині крафтового екобоксу 21×15×3 см: усі 6 акварельних листівок, конверти, сургучний відтиск, подарункові бирки, марки, листівка-вкладиш та аркуш стікерів.'
+      },
+      {
+        id: 'card-snowman',
+        title: 'Листівка «Сніговик»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/1sY5d_-G-EzUXY34S2iEPlJM5E5428EU1',
+        shortDesc: 'Теплий зимовий сюжет зі сніговиком та українським привітанням.',
+        fullDesc: 'Авторська акварельна ілюстрація на щільному фактурному папері. Ідеально пасує до крафтового конверта з сургучною печаткою.'
+      },
+      {
+        id: 'card-house',
+        title: 'Листівка «Зимовий будиночок»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/13M-W5gfIlN0HvhZXyTBaPJwShVq0w-nK',
+        shortDesc: 'Засніжений пейзаж і вогники у вікнах, що дарують відчуття дому.',
+        fullDesc: 'Ніжний зимовий пейзаж, надрукований на якісному акварельному папері з місцем для вашого особистого побажання на звороті.'
+      },
+      {
+        id: 'card-globe',
+        title: 'Листівка «Снігова куля»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/19cKddgLrubPye4kY3JHkp5MfZkOMFZSC',
+        shortDesc: 'Трохи новорічної магії у скляній кулі з акварельними акцентами.',
+        fullDesc: 'Світла святкова листівка для найтепліших побажань у новому році. Виконана в єдиній стилістиці всієї колекції.'
+      },
+      {
+        id: 'card-cocoa',
+        title: 'Листівка «Какао»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/1w33MbJK6T4Cg9aB4EguKhQRCFwsVjruZ',
+        shortDesc: 'Затишна ілюстрація гарячого какао для зимових вечорів.',
+        fullDesc: 'Символ домашнього тепла й спокійних свят. Щільний папір приємний на дотик і чудово тримає чорнило ручки.'
+      },
+      {
+        id: 'card-tree',
+        title: 'Листівка «Ялинка з білочкою»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/1ySxaaCiX1ofdqfo4U0mDA-6WccviQWPG',
+        shortDesc: 'Казкова ялинка та білочка — улюблений сюжет для всієї родини.',
+        fullDesc: 'Деталізована акварельна ілюстрація, яка легко перетворюється на маленький декор для дому чи робочого столу.'
+      },
+      {
+        id: 'card-bullfinch',
+        title: 'Листівка «Снігурі»',
+        category: 'postcard',
+        categoryLabel: 'Акварельна листівка',
+        price: 65,
+        image: 'https://lh3.googleusercontent.com/d/17XsXZ0HfnDudiXlk06p2yQlPXOYMpoHR',
+        shortDesc: 'Класичний зимовий акцент зі снігурами на засніженій гілці.',
+        fullDesc: 'Виразний контрастний сюжет із ніжним українським написом на лицьовій стороні.'
+      },
+      {
+        id: 'sticker-sheet',
+        title: 'Аркуш унікальних стікерів',
+        category: 'sticker',
+        categoryLabel: 'Стікерпак',
+        price: 85,
+        image: 'https://lh3.googleusercontent.com/d/1vdoHsr72K-iqvW41xZhPLV9XyFBKP0No',
+        shortDesc: 'Авторські акварельні наклейки для конвертів, подарунків і планерів.',
+        fullDesc: 'Стікери з акуратною контурною порізкою, які ідеально доповнюють листівки та дозволяють красиво оформити святкові пакунки.'
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      cart: new Map([['full-box', 1]]),
+      activeModalId: null
+    };
+
+    const el = {
+      snowLayer: document.getElementById('snowLayer'),
+      catalogGrid: document.getElementById('catalogGrid'),
+      headerCartCount: document.getElementById('headerCartCount'),
+      drawerBackdrop: document.getElementById('drawerBackdrop'),
+      cartDrawer: document.getElementById('cartDrawer'),
+      drawerItems: document.getElementById('drawerItems'),
+      drawerTotal: document.getElementById('drawerTotal'),
+      drawerBonusBanner: document.getElementById('drawerBonusBanner'),
+      inlineCartList: document.getElementById('inlineCartList'),
+      inlineCartTotal: document.getElementById('inlineCartTotal'),
+      inlineBonusBanner: document.getElementById('inlineBonusBanner'),
+      openCartBtn: document.getElementById('openCartBtn'),
+      closeCartBtn: document.getElementById('closeCartBtn'),
+      goToOrderBtn: document.getElementById('goToOrderBtn'),
+      productModal: document.getElementById('productModal'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      modalImg: document.getElementById('modalImg'),
+      modalCategory: document.getElementById('modalCategory'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalDesc: document.getElementById('modalDesc'),
+      modalPrice: document.getElementById('modalPrice'),
+      modalAddBtn: document.getElementById('modalAddBtn'),
+      orderForm: document.getElementById('orderForm'),
+      formStatus: document.getElementById('formStatus'),
+      toast: document.getElementById('toast')
+    };
+
+    let toastTimer = null;
+
+    function initSnowfall() {
+      if (!el.snowLayer) return;
+      const count = window.innerWidth < 640 ? 22 : 38;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i += 1) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = (Math.random() * 4.5 + 3).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const fallDuration = (Math.random() * 9 + 9).toFixed(2);
+        const swayDuration = (Math.random() * 4 + 3.5).toFixed(2);
+        const delay = -(Math.random() * 14).toFixed(2);
+        const sway = ((Math.random() > 0.5 ? 1 : -1) * (Math.random() * 18 + 8)).toFixed(1);
+        const opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.opacity = opacity;
+        flake.style.setProperty('--sway', `${sway}px`);
+        flake.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+        flake.style.animationDelay = `${delay}s, ${delay}s`;
+
+        fragment.appendChild(flake);
+      }
+
+      el.snowLayer.replaceChildren(fragment);
+    }
+
+    function formatPrice(value) {
+      return `${value.toLocaleString('uk-UA')} грн`;
+    }
+
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), 2400);
+    }
+
+    function getProduct(id) {
+      return PRODUCTS.find((p) => p.id === id);
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let total = 0;
+      let boxCount = 0;
+
+      for (const [id, qty] of state.cart.entries()) {
+        const product = getProduct(id);
+        if (!product) continue;
+        count += qty;
+        total += product.price * qty;
+        if (product.category === 'box') boxCount += qty;
+      }
+
+      return { count, total, boxCount };
+    }
+
+    function updateBonusText(targetEl, boxCount) {
+      if (boxCount >= 2) {
+        targetEl.classList.add('is-unlocked');
+        targetEl.textContent = 'Бонус активовано: святковий чай у подарунок уже в замовленні.';
+      } else if (boxCount === 1) {
+        targetEl.classList.remove('is-unlocked');
+        targetEl.textContent = 'Додайте ще 1 святковий бокс, щоб отримати святковий чай у подарунок.';
+      } else {
+        targetEl.classList.remove('is-unlocked');
+        targetEl.textContent = 'Замовте від 2 святкових боксів та отримайте святковий чай у подарунок.';
+      }
+    }
+
+    function renderCatalog() {
+      const items = state.filter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === state.filter);
+
+      el.catalogGrid.innerHTML = items.map((product) => `
+        <article class="product-card">
+          <button type="button" class="product-media" data-view-id="${product.id}" aria-label="Детальніше: ${product.title}">
+            <img src="${product.image}" alt="${product.title}" loading="lazy" />
+          </button>
+          <div class="product-info">
+            <div class="product-title-row">
+              <h3 class="product-title">${product.title}</h3>
+              <span class="product-price">${formatPrice(product.price)}</span>
+            </div>
+            <p class="product-desc">${product.shortDesc}</p>
+          </div>
+          <div class="product-actions">
+            <button type="button" class="btn btn-primary" data-add-id="${product.id}">У кошик</button>
+            <button type="button" class="btn btn-secondary" data-view-id="${product.id}">Деталі</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const { count, total, boxCount } = getCartTotals();
+      el.headerCartCount.textContent = String(count);
+      el.drawerTotal.textContent = formatPrice(total);
+      el.inlineCartTotal.textContent = formatPrice(total);
+
+      updateBonusText(el.drawerBonusBanner, boxCount);
+      updateBonusText(el.inlineBonusBanner, boxCount);
+
+      if (count === 0) {
+        el.drawerItems.innerHTML = `
+          <div class="empty-state">
+            <p>Ваш кошик поки порожній.</p>
+            <a href="#catalog" class="btn btn-secondary" id="emptyCatalogLink">Обрати листівки</a>
+          </div>
+        `;
+        el.inlineCartList.innerHTML = `
+          <li class="inline-cart-item" style="justify-content:center; color: var(--ink-muted);">
+            Кошик порожній — додайте позиції з каталогу вище.
+          </li>
+        `;
+        const link = document.getElementById('emptyCatalogLink');
+        if (link) link.addEventListener('click', closeDrawer);
+        return;
+      }
+
+      const drawerHtml = [];
+      const inlineHtml = [];
+
+      for (const [id, qty] of state.cart.entries()) {
+        const p = getProduct(id);
+        if (!p) continue;
+
+        drawerHtml.push(`
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.title}" />
+            <div class="cart-item-info">
+              <div class="cart-item-top">
+                <span class="cart-item-title">${p.title}</span>
+                <button type="button" class="btn-ghost" data-remove-id="${p.id}" aria-label="Видалити ${p.title}" style="min-height:24px; padding:0 4px;">×</button>
+              </div>
+              <div class="cart-item-bottom">
+                <div class="qty-control" aria-label="Кількість для ${p.title}">
+                  <button type="button" data-qty-change="-1" data-id="${p.id}" aria-label="Зменшити кількість">−</button>
+                  <span>${qty}</span>
+                  <button type="button" data-qty-change="1" data-id="${p.id}" aria-label="Збільшити кількість">+</button>
+                </div>
+                <strong>${formatPrice(p.price * qty)}</strong>
+              </div>
+            </div>
+          </div>
+        `);
+
+        inlineHtml.push(`
+          <li class="inline-cart-item">
+            <span>${p.title} × ${qty}</span>
+            <strong>${formatPrice(p.price * qty)}</strong>
+          </li>
+        `);
+      }
+
+      el.drawerItems.innerHTML = drawerHtml.join('');
+      el.inlineCartList.innerHTML = inlineHtml.join('');
+    }
+
+    function addToCart(id) {
+      const product = getProduct(id);
+      if (!product) return;
+      state.cart.set(id, (state.cart.get(id) || 0) + 1);
+      renderCart();
+      showToast(`Додано: ${product.title}`);
+    }
+
+    function openDrawer() {
+      el.drawerBackdrop.classList.add('is-open');
+      el.cartDrawer.classList.add('is-open');
+      el.drawerBackdrop.setAttribute('aria-hidden', 'false');
+      el.cartDrawer.setAttribute('aria-hidden', 'false');
+      el.closeCartBtn.focus();
+    }
+
+    function closeDrawer() {
+      el.drawerBackdrop.classList.remove('is-open');
+      el.cartDrawer.classList.remove('is-open');
+      el.drawerBackdrop.setAttribute('aria-hidden', 'true');
+      el.cartDrawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function openModal(id) {
+      const product = getProduct(id);
+      if (!product) return;
+      state.activeModalId = id;
+      el.modalImg.src = product.image;
+      el.modalImg.alt = product.title;
+      el.modalCategory.textContent = product.categoryLabel;
+      el.modalTitle.textContent = product.title;
+      el.modalDesc.textContent = product.fullDesc;
+      el.modalPrice.textContent = formatPrice(product.price);
+      el.productModal.classList.add('is-open');
+      el.productModal.setAttribute('aria-hidden', 'false');
+      el.closeModalBtn.focus();
+    }
+
+    function closeModal() {
+      el.productModal.classList.remove('is-open');
+      el.productModal.setAttribute('aria-hidden', 'true');
+      state.activeModalId = null;
+    }
+
+    document.addEventListener('click', (event) => {
+      const addBtn = event.target.closest('[data-add-id]');
+      if (addBtn) {
+        addToCart(addBtn.dataset.addId);
+        return;
+      }
+
+      const viewBtn = event.target.closest('[data-view-id]');
+      if (viewBtn) {
+        openModal(viewBtn.dataset.viewId);
+        return;
+      }
+
+      const filterBtn = event.target.closest('[data-filter]');
+      if (filterBtn) {
+        state.filter = filterBtn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn === filterBtn));
+        });
+        renderCatalog();
+        return;
+      }
+
+      const qtyBtn = event.target.closest('[data-qty-change]');
+      if (qtyBtn) {
+        const id = qtyBtn.dataset.id;
+        const delta = Number(qtyBtn.dataset.qtyChange);
+        const nextQty = (state.cart.get(id) || 0) + delta;
+        if (nextQty <= 0) state.cart.delete(id);
+        else state.cart.set(id, nextQty);
+        renderCart();
+        return;
+      }
+
+      const removeBtn = event.target.closest('[data-remove-id]');
+      if (removeBtn) {
+        state.cart.delete(removeBtn.dataset.removeId);
+        renderCart();
+      }
+    });
+
+    el.openCartBtn.addEventListener('click', openDrawer);
+    el.closeCartBtn.addEventListener('click', closeDrawer);
+    el.drawerBackdrop.addEventListener('click', closeDrawer);
+    el.goToOrderBtn.addEventListener('click', closeDrawer);
+
+    el.closeModalBtn.addEventListener('click', closeModal);
+    el.productModal.addEventListener('click', (event) => {
+      if (event.target === el.productModal) closeModal();
+    });
+    el.modalAddBtn.addEventListener('click', () => {
+      if (state.activeModalId) {
+        addToCart(state.activeModalId);
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDrawer();
+        closeModal();
+      }
+    });
+
+    el.orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      el.formStatus.className = 'form-status';
+      el.formStatus.textContent = '';
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const delivery = document.getElementById('customerDelivery').value.trim();
+
+      const errName = document.getElementById('errName');
+      const errPhone = document.getElementById('errPhone');
+      const errDelivery = document.getElementById('errDelivery');
+
+      errName.textContent = name.length < 2 ? 'Вкажіть, будь ласка, ім’я.' : '';
+      errPhone.textContent = phone.replace(/\D/g, '').length < 9 ? 'Вкажіть коректний номер телефону.' : '';
+      errDelivery.textContent = delivery.length < 4 ? 'Вкажіть місто та відділення доставки.' : '';
+
+      if (errName.textContent || errPhone.textContent || errDelivery.textContent) {
+        el.formStatus.classList.add('is-error');
+        el.formStatus.textContent = 'Перевірте, будь ласка, заповнення обов’язкових полів.';
+        return;
+      }
+
+      const { count, total, boxCount } = getCartTotals();
+      if (count === 0) {
+        el.formStatus.classList.add('is-error');
+        el.formStatus.textContent = 'Додайте хоча б одну позицію з каталогу перед оформленням.';
+        return;
+      }
+
+      const bonusNote = boxCount >= 2 ? ' У посилку додамо святковий чай у подарунок.' : '';
+      el.formStatus.classList.add('is-success');
+      el.formStatus.textContent = `Дякуємо, ${name}! Замовлення на суму ${formatPrice(total)} прийнято.${bonusNote} Ми зв’яжемося з вами за номером ${phone} для підтвердження.`;
+
+      state.cart.clear();
+      renderCart();
+      el.orderForm.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    initSnowfall();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
