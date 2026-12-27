@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -28,9 +28,9 @@
       --success-soft: rgba(44, 94, 65, 0.1);
       --error: #a62626;
 
-      /* Шрифт заголовків як на листівках + чистий гротеск для інтерфейсу */
-      --font-script: "Marck Script", "Caveat", "Cormorant Garamond", cursive;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* Пара шрифтів: Montserrat + Cormorant Garamond */
+      --font-garamond: "Cormorant Garamond", Georgia, serif;
+      --font-montserrat: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
       /* Відступи та радіуси */
       --space-2: 0.5rem;
@@ -44,7 +44,7 @@
       --radius-md: 12px;
       --radius-pill: 999px;
       --container: 1080px;
-      --header-h: 76px;
+      --header-h: 82px;
 
       /* Глянцеві ефекти та переходи */
       --gloss-shadow: 0 14px 34px rgba(34, 29, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -67,7 +67,7 @@
       margin: 0;
       background-color: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
+      font-family: var(--font-montserrat);
       font-size: 1rem;
       line-height: 1.6;
       overflow-x: clip;
@@ -151,34 +151,35 @@
       .snow-layer { display: none; }
     }
 
-    /* Типографіка: заголовки як на листівках */
-    h1, h2, h3, h4, .script-heading {
+    /* Типографіка: заголовки та акценти в Cormorant Garamond, інтерфейс в Montserrat */
+    h1, h2, h3, h4, .garamond-heading {
       margin: 0;
-      font-family: var(--font-script);
-      font-weight: 400;
+      font-family: var(--font-garamond);
+      font-weight: 600;
       line-height: 1.12;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
 
     h2 {
-      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      font-size: clamp(2rem, 4.2vw, 3rem);
     }
 
     h3 {
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
-      line-height: 1.15;
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      line-height: 1.18;
     }
 
     p {
       margin: 0;
       max-width: 65ch;
       color: var(--ink-muted);
+      font-family: var(--font-montserrat);
     }
 
     .eyebrow {
       display: inline-block;
-      font-family: var(--font-sans);
+      font-family: var(--font-montserrat);
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.14em;
@@ -196,7 +197,8 @@
       min-height: 44px;
       padding: 0.65rem 1.35rem;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.88rem;
       font-weight: 500;
       letter-spacing: 0.01em;
       transition: background-color var(--dur-fast) var(--ease),
@@ -248,7 +250,8 @@
     .announcement {
       background-color: var(--ink);
       color: #fcfbf8;
-      font-size: 0.82rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.8rem;
       text-align: center;
       padding: 0.55rem 1rem;
       letter-spacing: 0.02em;
@@ -256,7 +259,7 @@
 
     .announcement strong {
       color: #f4d3a1;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* Хедер */
@@ -275,7 +278,7 @@
       justify-content: space-between;
       gap: var(--space-4);
       min-height: var(--header-h);
-      padding-block: 0.4rem;
+      padding-block: 0.45rem;
     }
 
     .brand {
@@ -298,7 +301,9 @@
     }
 
     .main-nav a {
-      font-size: 0.9rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.86rem;
+      font-weight: 500;
       color: var(--ink-muted);
       transition: color var(--dur-fast) var(--ease);
     }
@@ -321,7 +326,8 @@
       padding: 0.5rem 0.95rem;
       border: 1px solid var(--line-strong);
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.86rem;
       font-weight: 500;
       background-color: var(--surface-elevated);
       box-shadow: 0 4px 12px rgba(34, 29, 25, 0.05), inset 0 1px 0 #ffffff;
@@ -489,7 +495,7 @@
       gap: var(--space-4);
       padding-block: 0.65rem;
       border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .spec-list span:first-child {
@@ -507,7 +513,7 @@
       background-color: var(--accent-soft);
       border-left: 3px solid var(--accent);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink);
     }
 
@@ -520,9 +526,9 @@
     }
 
     .price-lg {
-      font-family: var(--font-script);
-      font-size: 2.2rem;
-      font-weight: 400;
+      font-family: var(--font-garamond);
+      font-size: 2rem;
+      font-weight: 600;
       color: var(--ink);
       line-height: 1;
     }
@@ -539,7 +545,9 @@
       padding: 0.4rem 0.95rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      font-size: 0.85rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.82rem;
+      font-weight: 500;
       color: var(--ink-muted);
       background-color: var(--surface-elevated);
       transition: all var(--dur-fast) var(--ease);
@@ -556,28 +564,20 @@
       color: var(--bg);
     }
 
-    /* Каталог: 2 колонки на мобільній, 4 на десктопі, стильна асиметрія */
+    /* Каталог: товари в один горизонтальний ряд */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(1rem, 2.5vw, 1.75rem);
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .catalog-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.75rem 1.35rem;
-      }
-
-      /* Асиметричний ритм карток у каталозі */
-      .catalog-grid .product-card:nth-child(4n + 2),
-      .catalog-grid .product-card:nth-child(4n + 4) {
-        margin-top: 1.65rem;
-      }
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 1fr);
+      gap: 1.1rem;
+      overflow-x: auto;
+      padding-bottom: 0.85rem;
+      scroll-snap-type: x proximity;
+      align-items: stretch;
     }
 
     .product-card {
+      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
@@ -646,28 +646,30 @@
     }
 
     .product-title {
-      font-family: var(--font-script);
-      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-family: var(--font-garamond);
+      font-size: 1.35rem;
+      font-weight: 600;
       color: var(--ink);
       line-height: 1.15;
     }
 
     .product-price {
-      font-size: 0.92rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--accent);
     }
 
     .product-desc {
-      font-size: 0.82rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.8rem;
       color: var(--ink-muted);
       line-height: 1.45;
     }
 
     .product-actions {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       gap: 0.45rem;
       margin-top: auto;
       padding-top: 0.5rem;
@@ -675,17 +677,17 @@
     }
 
     .product-actions .btn-primary {
-      flex: 1 1 100%;
+      width: 100%;
       min-height: 38px;
       padding: 0.45rem 0.75rem;
       font-size: 0.82rem;
     }
 
     .product-actions .btn-secondary {
-      flex: 1 1 100%;
+      width: 100%;
       min-height: 36px;
       padding: 0.38rem 0.75rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     /* Галерея макро-деталей та готових боксів з асиметрією */
@@ -743,16 +745,17 @@
     }
 
     .macro-item figcaption {
-      font-size: 0.85rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.82rem;
       color: var(--ink-muted);
       line-height: 1.48;
     }
 
     .macro-item figcaption strong {
       display: block;
-      font-family: var(--font-script);
-      font-size: 1.4rem;
-      font-weight: 400;
+      font-family: var(--font-garamond);
+      font-size: 1.35rem;
+      font-weight: 600;
       color: var(--ink);
       margin-bottom: 2px;
     }
@@ -795,7 +798,7 @@
       gap: var(--space-3);
       padding-block: 0.7rem;
       border-bottom: 1px solid var(--line);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .form-grid {
@@ -811,7 +814,7 @@
     }
 
     .field label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--ink);
     }
@@ -825,6 +828,7 @@
       border-radius: var(--radius-sm);
       background-color: var(--bg);
       color: var(--ink);
+      font-family: var(--font-montserrat);
       transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
     }
 
@@ -841,7 +845,7 @@
     }
 
     .field-error {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--error);
       min-height: 1em;
     }
@@ -849,7 +853,7 @@
     .form-status {
       padding: var(--space-3) var(--space-4);
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
     }
 
@@ -887,8 +891,8 @@
     }
 
     .footer-logo-round {
-      width: clamp(64px, 8vw, 80px);
-      height: clamp(64px, 8vw, 80px);
+      width: clamp(78px, 10vw, 100px);
+      height: clamp(78px, 10vw, 100px);
       flex-shrink: 0;
       border-radius: 50%;
       object-fit: cover;
@@ -897,7 +901,8 @@
     }
 
     .footer-meta {
-      font-size: 0.85rem;
+      font-family: var(--font-montserrat);
+      font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
@@ -995,7 +1000,7 @@
 
     .cart-item-title {
       font-weight: 500;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--ink);
     }
 
@@ -1024,10 +1029,14 @@
       color: var(--ink);
     }
 
+    .qty-control button:hover {
+      background-color: var(--surface);
+    }
+
     .qty-control span {
       min-width: 28px;
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
     }
 
@@ -1044,7 +1053,7 @@
     .bonus-progress {
       padding: var(--space-3) var(--space-4);
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background-color: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink);
@@ -1144,7 +1153,7 @@
       background-color: var(--ink);
       color: var(--bg);
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
@@ -1247,7 +1256,7 @@
       </div>
     </section>
 
-    <!-- Каталог: 2 колонки мобільний / 4 колонки десктоп -->
+    <!-- Каталог: товари в один ряд -->
     <section id="catalog">
       <div class="container">
         <div class="section-head section-head--split">
@@ -1386,7 +1395,7 @@
             </div>
             <ul class="inline-cart-list" id="inlineCartList"></ul>
             <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top: 1rem;">
-              <span style="color: var(--ink-muted); font-size: 0.92rem;">Разом до сплати</span>
+              <span style="color: var(--ink-muted); font-size: 0.88rem;">Разом до сплати</span>
               <strong class="price-lg" id="inlineCartTotal">0 грн</strong>
             </div>
           </div>
@@ -1434,7 +1443,7 @@
           class="footer-logo-round"
         />
         <div>
-          <strong class="script-heading" style="display:block; font-size:1.55rem;">ДИВО У КОНВЕРТІ</strong>
+          <strong class="garamond-heading" style="display:block; font-size:1.55rem;">ДИВО У КОНВЕРТІ</strong>
           <span class="footer-meta">Авторська акварельна пошта · Ручна робота</span>
         </div>
       </div>
@@ -1460,7 +1469,7 @@
 
     <div class="drawer-footer">
       <div style="display:flex; justify-content:space-between; align-items:baseline;">
-        <span style="color: var(--ink-muted);">Разом</span>
+        <span style="color: var(--ink-muted); font-size: 0.88rem;">Разом</span>
         <strong class="price-lg" id="drawerTotal">0 грн</strong>
       </div>
       <a href="#order" class="btn btn-primary" id="goToOrderBtn">Перейти до оформлення</a>
@@ -1476,7 +1485,7 @@
       </div>
       <div class="modal-body">
         <span class="eyebrow" id="modalCategory"></span>
-        <h3 id="modalTitle" style="font-size: 2.2rem;"></h3>
+        <h3 id="modalTitle" style="font-size: 2rem;"></h3>
         <p id="modalDesc"></p>
         <div class="price-lg" id="modalPrice"></div>
         <button type="button" class="btn btn-primary" id="modalAddBtn">Додати у кошик</button>
